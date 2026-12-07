@@ -41,3 +41,16 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Локальные файлы проекта ###
+.idea/
+!.idea/.gitignore
+logs/
+*.log
+hs_err_pid*
+replay_pid*
+
+### Selenium (драйверы и кэш Selenium Manager) ###
+**/selenium-manager/
+**/chromedriver*
+**/geckodriver*
