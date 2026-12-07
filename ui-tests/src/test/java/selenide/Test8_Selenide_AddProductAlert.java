@@ -12,6 +12,8 @@ import java.util.Random;
 
 import static com.codeborne.selenide.Selenide.*;
 
+import base.Config;
+
 /**
  * 3.3: Войти в админку и добавить товар. Проверить уведомление.
  * 3.5: Генерация тестовых данных.
@@ -21,6 +23,7 @@ public class Test8_Selenide_AddProductAlert extends SelenideBaseTest {
     @Test
     void testAddProductWithAlert() {
         Configuration.timeout = 30000;
+        Configuration.timeout = Config.ELEMENT_TIMEOUT;
 
         // === 3.5: Генерация данных ===
         String productName = "Товар_Тест_" + System.currentTimeMillis();

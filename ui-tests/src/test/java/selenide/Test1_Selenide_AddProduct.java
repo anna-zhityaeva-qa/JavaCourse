@@ -11,6 +11,8 @@ import static com.codeborne.selenide.CollectionCondition.sizeGreaterThanOrEqual;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.sleep; // Оставляем sleep для контролируемых пауз
 
+import base.Config;
+
 public class Test1_Selenide_AddProduct extends SelenideBaseTest {
 
     private static final String TEST_PREFIX = "АвтоТест ";
@@ -18,14 +20,16 @@ public class Test1_Selenide_AddProduct extends SelenideBaseTest {
     /**
      * НАСТРОЙКИ ТИМОВ (можно вынести в конфиг, но для ДЗ так проще)
      */
-    private static final int STANDARD_TIMEOUT = 10000; // 10 сек на ожидание элементов
+    // private static final int STANDARD_TIMEOUT = 10000; // 10 сек на ожидание элементов
+    private static final int STANDARD_TIMEOUT = Config.ELEMENT_TIMEOUT;
     private static final int SHORT_PAUSE = 500;       // 0.5 сек короткая пауза после действий
     private static final int LONG_PAUSE = 1000;       // 1 сек длинная пауза после важных действий
 
     @Test
     void testAddProductAndCheckOnShop() {
         String testProductName = TEST_PREFIX + System.currentTimeMillis();
-        String testProductPrice = "999";
+        // String testProductPrice = "999";
+        String testProductPrice = Config.START_PRODUCT_PRICE;
 
         // Устанавливаем таймаут для этого теста (на случай если глобальный меньше)
         Configuration.timeout = STANDARD_TIMEOUT;

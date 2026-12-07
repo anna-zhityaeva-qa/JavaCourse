@@ -22,9 +22,13 @@ public abstract class SeleniumBaseTest {
     protected static WebDriverWait wait;
 
     // Конфигурация
-    protected static final String BASE_URL = "http://localhost:8080";
-    protected static final String ADMIN_USERNAME = "admin";
-    protected static final String ADMIN_PASSWORD = "secret123";
+    // protected static final String BASE_URL = "http://localhost:8080";
+    // protected static final String ADMIN_USERNAME = "admin";
+    // protected static final String ADMIN_PASSWORD = "secret123";
+
+    protected static final String BASE_URL = Config.BASE_URL;
+    protected static final String ADMIN_USERNAME = Config.ADMIN_LOGIN;
+    protected static final String ADMIN_PASSWORD = Config.ADMIN_PASSWORD;
 
     // Пути
     protected static final String SCREENSHOTS_DIR = "screenshots/e2e";
@@ -32,6 +36,7 @@ public abstract class SeleniumBaseTest {
 
     @BeforeAll
     static void initBrowser() {
+        Config.printConfiguration();
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--remote-allow-origins=*");
         options.addArguments("--no-sandbox");

@@ -1,5 +1,6 @@
 package selenide;
 
+import base.Config;
 import base.SelenideBaseTest;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.Configuration;
@@ -12,6 +13,8 @@ import java.time.Duration;
 
 import static com.codeborne.selenide.Selenide.*;
 
+import base.Config;
+
 /**
  * Кейс 3.2: Добавить в корзину несколько разных товаров и проверить,
  * что общая цена в корзине считается корректно.
@@ -20,7 +23,8 @@ public class Test7_Selenide_CartTotal extends SelenideBaseTest {
 
     @Test
     void test3_2_CartTotalCalculationCorrect() {
-        Configuration.timeout = 30000;
+        // Configuration.timeout = 30000;
+        Configuration.timeout = Config.ELEMENT_TIMEOUT;
         System.out.println("Test 3.2: Cart total calculation with multiple items");
 
         open("/");
