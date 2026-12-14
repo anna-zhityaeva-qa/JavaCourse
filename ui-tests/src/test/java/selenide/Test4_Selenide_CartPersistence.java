@@ -9,6 +9,8 @@ import org.junit.jupiter.api.Test;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
+import base.Config;
+
 public class Test4_Selenide_CartPersistence extends SelenideBaseTest {
 
     @Test
@@ -22,8 +24,10 @@ public class Test4_Selenide_CartPersistence extends SelenideBaseTest {
         open("/login");
         sleep(1000);
 
-        $("#username").setValue("admin");
-        $("#password").setValue("secret123");
+        // $("#username").setValue("admin");
+        // $("#password").setValue("secret123");
+        $("#username").setValue(Config.ADMIN_LOGIN);
+        $("#password").setValue(Config.ADMIN_PASSWORD);
         $("button[type='submit']").click();
         sleep(2000);
 

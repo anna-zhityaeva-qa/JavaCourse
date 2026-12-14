@@ -12,15 +12,17 @@ public abstract class SelenideBaseTest {
     @BeforeEach
     void setUp() {
         Configuration.headless = false;
-        Configuration.timeout = 15_000;
-        Configuration.baseUrl = "http://localhost:8080";
+        Configuration.timeout = Config.ELEMENT_TIMEOUT;
+        Configuration.baseUrl = Config.BASE_URL;
         Configuration.browser = "chrome";
         Configuration.pageLoadTimeout = 30_000;
+
+        // Вывод параметров перед запуском теста (кроме credentials)
+        Config.printConfiguration();
     }
 
     @AfterEach
     void tearDown() {
-        // Закрываем браузер после каждого теста
         Selenide.closeWebDriver();
     }
 
@@ -29,8 +31,8 @@ public abstract class SelenideBaseTest {
      */
     protected void loginAsAdmin() {
         Selenide.open("/login");
-        Selenide.$("#username").setValue("admin");
-        Selenide.$("#password").setValue("secret123");
+        Selenide.$("#username").setValue(Config.ADMIN_LOGIN);
+        Selenide.$("#password").setValue(Config.ADMIN_PASSWORD);
         Selenide.$("button.primary").click();
 
         // Ждём, пока URL станет /admin

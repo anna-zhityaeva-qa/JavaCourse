@@ -12,11 +12,14 @@ import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
+import base.Config;
+
 public class Test5_Selenide_CheckoutAlert extends SelenideBaseTest {
 
     @Test
     void testCheckoutAlert() {
-        Configuration.timeout = 15000;
+        // Configuration.timeout = 15000;
+        Configuration.timeout = Config.ELEMENT_TIMEOUT;
         System.out.println("Старт теста: Оформление заказа");
 
         // 1. Авторизация

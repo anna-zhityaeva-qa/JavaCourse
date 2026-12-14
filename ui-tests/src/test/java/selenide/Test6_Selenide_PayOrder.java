@@ -12,11 +12,14 @@ import java.time.Duration;
 
 import static com.codeborne.selenide.Selenide.*;
 
+import base.Config;
+
 public class Test6_Selenide_PayOrder extends SelenideBaseTest {
 
     @Test
     void test3_1_PayThreeUnitsUnder300() {
-        Configuration.timeout = 30000;
+        // Configuration.timeout = 30000;
+        Configuration.timeout = Config.ELEMENT_TIMEOUT;
         System.out.println("Test 3.1: Pay 3 units under 300 rub");
 
         open("/");
