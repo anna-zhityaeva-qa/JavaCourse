@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // JUnit 5 — нужен только тестам, остаётся в testImplementation
+    testImplementation(platform('org.junit:junit-bom:5.10.2'))
+    testImplementation('org.junit.jupiter:junit-jupiter')
+    testRuntimeOnly('org.junit.platform:junit-platform-launcher')
+
+    // Selenium — используется тестами напрямую (пакет selenium), остаётся в test
+    testImplementation('org.seleniumhq.selenium:selenium-java:4.54.0')
+
+    // Selenide 7.x — поднят до implementation: классы страниц теперь в src/main/java
+    implementation('com.codeborne:selenide:7.10.0')
+
+    // REST Assured (для Задачи 3, генерация/удаление данных)
+    testImplementation('io.rest-assured:rest-assured:5.4.0')
+    testImplementation('com.google.code.gson:gson:2.10.1')
+
+    // Логирование
+    testRuntimeOnly('org.slf4j:slf4j-simple:2.0.9')
+
+    // AssertJ — поднят до implementation: PageAssert-классы в src/main/java наследуют AbstractAssert
+    implementation('org.assertj:assertj-core:3.27.3')
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+test {
+    useJUnitPlatform()
+
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+        showStandardStreams = true
+    }
+}
