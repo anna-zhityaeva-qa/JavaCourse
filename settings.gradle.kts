@@ -1,4 +1,11 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
 rootProject.name = "untitled"
 
-include("ui-tests")
 include("api-tests")
+include("ui-tests")

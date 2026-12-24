@@ -5,6 +5,8 @@ import io.restassured.filter.log.LogDetail;
 import io.restassured.filter.log.RequestLoggingFilter;
 import io.restassured.filter.log.ResponseLoggingFilter;
 import io.restassured.specification.RequestSpecification;
+import io.qameta.allure.restassured.AllureRestAssured;
+import io.qameta.allure.Step;
 
 import java.util.Base64;
 
@@ -14,8 +16,8 @@ public class RestApiBuilder {
     public static final String LOGIN = "admin";
     public static final String PASSWORD = "secret123";
 
+    @Step("Формирование спецификации запроса к API (Base URI: {baseUri})")
     public static RequestSpecification getBuilder() {
-        // Base64 кодирование: admin:secret123
         String credentials = LOGIN + ":" + PASSWORD;
         String encodedCredentials = Base64.getEncoder()
                 .encodeToString(credentials.getBytes());
@@ -26,6 +28,7 @@ public class RestApiBuilder {
                 .addHeader("Content-Type", "application/json")
                 .addFilter(new RequestLoggingFilter(LogDetail.ALL))
                 .addFilter(new ResponseLoggingFilter(LogDetail.ALL))
+                .addFilter(new AllureRestAssured())
                 .build();
     }
 }

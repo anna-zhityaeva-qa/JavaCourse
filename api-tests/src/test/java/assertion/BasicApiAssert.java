@@ -5,6 +5,7 @@ import org.assertj.core.api.Assertions;
 
 import java.util.List;
 import java.util.Map;
+import io.qameta.allure.Step;
 
 public class BasicApiAssert {
 
@@ -18,6 +19,7 @@ public class BasicApiAssert {
         return new BasicApiAssert(response);
     }
 
+    @Step("API-проверка: статус ответа равен {expectedCode}")
     public BasicApiAssert statusCodeIsEqual(int expectedCode) {
         Assertions.assertThat(response.getStatusCode())
                 .as("Код ответа должен быть %d", expectedCode)
@@ -25,6 +27,7 @@ public class BasicApiAssert {
         return this;
     }
 
+    @Step("API-проверка: в теле ответа существует поле '{fieldName}'")
     public BasicApiAssert bodyFieldIsExists(String fieldName) {
         Object value = response.path(fieldName);
         Assertions.assertThat(value)
@@ -33,6 +36,7 @@ public class BasicApiAssert {
         return this;
     }
 
+    @Step("API-проверка: в списке '{listPath}' найден элемент с '{fieldToCheck}' = '{expectedValue}'")
     public BasicApiAssert listContainsValue(String listPath, String fieldToCheck, Object expectedValue) {
         Object rawList = response.path(listPath);
 

@@ -1,4 +1,4 @@
-package methods;
+package smoke;
 
 import java.util.Arrays;
 import java.util.List;
